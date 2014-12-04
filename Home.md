@@ -6,7 +6,7 @@ SimpleAI is a small and (hopefully) easy to use C++ library for behaviour tree b
 
 * LUA script interface to create the trees - but every other data source
   is possible, too. The LUA script interface is just implemented as an
-  example.
+  [example](https://github.com/mgerhardy/simpleai/blob/master/src/example/behaviours.lua).
 * Aggro list implementation
 * Several standard selectors and conditions
 * Group management
