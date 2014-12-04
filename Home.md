@@ -16,6 +16,7 @@ I've written a small blog entry about it here: http://mgerhardy.blogspot.de/2014
 * Network based remote debugging
 * QT5 based remote debugger
 
+![](https://raw.githubusercontent.com/wiki/mgerhardy/simpleai/images/aidebugger.png)
 ## Compile the lib:
 
 * ./configure
