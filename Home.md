@@ -1,8 +1,6 @@
 # Welcome to the **SimpleAI** project.
 
-SimpleAI is a small C++ AI behaviour tree library released under MIT.
-
-I've written a small blog entry about it here: http://mgerhardy.blogspot.de/2014/03/simpleai-debugger-simpleai-last-few.html
+SimpleAI is a small and (hopefully) easy to use C++ library for behaviour tree based AI. It's main focus is about games - but of course it can be used for other things, too. The project is released under the MIT license and thus can be used for open source as well as commercial and closed source projects. If you use it, it would be nice to provide a link to the github page.
 
 ## Features:
 
@@ -48,3 +46,15 @@ state of every spawned AI entity.
 * Add your own condition and task factories to the AIRegistry.
 * Assign attributes to your game characters that should be shown in the
   debuggers live view.
+
+As the name states, it should be easy to use and to integrate into your game. You have the ability to create new customized actions, override existing ones with your own implementations and so on.
+
+To integrate the AI into your game, you need to create an instance of the ai::AI object and attach this to your game entity class. Also your game entity class should implement or include the ai::ICharacter interface. These two are used later on in the actions and conditions of your behaviour tree. You can view the included example for getting an idea on how to do this.
+
+Once this step is done, you can go on with creating new actions for your game. All you have to do for this is to extend ai::ITask. The entity instance given the doAction method contains the ai::ICharacter that you bound to your game entity.
+
+After implementing these actions, all you have to do in order to use them with e.g. the existing LUATreeLoader is to add them to the registry. Just call registerNodeFactory on your ai::AIRegistry instance and you are ready to write LUA scripts with it. Again, as a reference, just check out the example code.
+
+## What about the remote debugging?
+
+The remote debugger can also render your custom map widget which allows you to show the characters in their "natural" environment instead of on a white plane. You can choose which entities should be available for remote debugging. The included Server class handles the serialization of the entities. You can create one instance of a server per game map you have. Once you add an entity to the server, it gets automatically serialized and is broadcasted to all connected clients. If no client is connected, nothing is serialized and thus the remote debugging has almost no performance influence.
