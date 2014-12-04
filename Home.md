@@ -1,1 +1,1 @@
-h1. Welcome to the *SimpleAI* project.
+# Welcome to the *SimpleAI* project.
