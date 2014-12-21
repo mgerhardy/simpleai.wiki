@@ -13,6 +13,7 @@ SimpleAI is a small and (hopefully) easy to use C++ library for behaviour tree b
 * Movement implementations for steering
 * Network based remote debugging
 * QT5 based remote debugger
+* Zone support (each zone can be debugged separately)
 
 ![](https://raw.githubusercontent.com/wiki/mgerhardy/simpleai/images/aidebugger.png)
 ## Compile the lib:
@@ -110,7 +111,7 @@ The root node created by the load method should be given to you ICharacter imple
 
 Please also note that you can simplify the needed for (e.g. the AIRegistry::registerNodeFactory call) with further macros and a AIRegistry singleton.
 
-As a default set of conditions and node, simpleAI already comes with:
+As a default set of conditions and node, SimpleAI already comes with:
 * Conditions
     * And
     * False
