@@ -92,6 +92,9 @@ Note the usage of a few macros that makes your life easier:
 * TASK_CLASS
 * NODE_FACTORY
 * NODE_FACTORY_IMPL
+* CONDITION_CLASS
+* CONDITION_FACTORY
+* CONDITION_FACTORY_IMPL
 
 Now you only have to do:
 
