@@ -138,3 +138,11 @@ As a default set of conditions and node, SimpleAI already comes with:
 The remote debugger can also render your custom map widget which allows you to show the characters in their "natural" environment instead of on a white plane. You can choose which entities should be available for remote debugging. The included Server class handles the serialization of the entities. You can create one instance of a server per game map you have. Once you add an entity to the server, it gets automatically serialized and is broadcasted to all connected clients. If no client is connected, nothing is serialized and thus the remote debugging has almost no performance influence.
 
 The remote debugging can only be active for one Zone. So every other zone is also not affected by the debugging overhead. Usually you would split a zone by logical units, like one map is one zone. But you can also split them up into logical units like boss ai, supporter ai, ... and so on.
+
+Features so far:
+* Render the behaviour tree
+* Show the aggro state
+* Show the attributes that are assigned to an entity
+* Pause execution of a zone
+* Single step in a zone (after it was paused)
+* Reset states of the AI in a zone
