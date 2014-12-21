@@ -107,7 +107,7 @@ The root node created by the load method should be given to you ICharacter imple
 
 Please also note that you can simplify the needed for (e.g. the AIRegistry::registerNodeFactory call) with further macros and a AIRegistry singleton.
 
-As a default set of conditions and task, simpleAI already comes with:
+As a default set of conditions and node, simpleAI already comes with:
 * Conditions
     * And
     * False
@@ -118,7 +118,7 @@ As a default set of conditions and task, simpleAI already comes with:
     * IsGroupLeader
     * IsInGroup
     * IsCloseToGroup
-* Tasks
+* Nodes
     * Invert
     * Parallel
     * PrioritySelector
