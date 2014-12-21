@@ -105,6 +105,30 @@ const ai::TreeNodePtr& root = loader.load("BehaviourNameEgDefensiveBehaviour");
 ```
 The root node created by the load method should be given to you ICharacter implementation which holds an instance of the AI class. Each entity in your world will have one of them. Afterwards only call AI::update(dt) in your entity update method and that's it.
 
+Please also note that you can simplify the needed for (e.g. the AIRegistry::registerNodeFactory call) with further macros and a AIRegistry singleton.
+
+As a default set of conditions and task, simpleAI already comes with:
+* Conditions
+    * And
+    * False
+    * Not
+    * Or
+    * True
+    * HasEnemies
+    * IsGroupLeader
+    * IsInGroup
+    * IsCloseToGroup
+* Tasks
+    * Invert
+    * Parallel
+    * PrioritySelector
+    * Sequence
+    * Print
+    * Wander
+    * FollowGroup
+    * FleeGroup
+    * Idle
+
 ## What about the remote debugging?
 
 The remote debugger can also render your custom map widget which allows you to show the characters in their "natural" environment instead of on a white plane. You can choose which entities should be available for remote debugging. The included Server class handles the serialization of the entities. You can create one instance of a server per game map you have. Once you add an entity to the server, it gets automatically serialized and is broadcasted to all connected clients. If no client is connected, nothing is serialized and thus the remote debugging has almost no performance influence.
