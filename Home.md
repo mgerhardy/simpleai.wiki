@@ -60,6 +60,51 @@ Once this step is done, you can go on with creating new actions for your game. A
 
 After implementing these actions, all you have to do in order to use them with e.g. the existing LUATreeLoader is to add them to the registry. Just call registerNodeFactory on your ai::AIRegistry instance and you are ready to write LUA scripts with it. Again, as a reference, just check out the example code.
 
+See this as an example:
+
+```C++
+#pragma once
+
+#include <AI.h>
+#include <tree/ITask.h>
+
+namespace ai {
+namespace example {
+
+class ExampleTask: public ITask {
+public:
+	TASK_CLASS(ExampleTask)
+	NODE_FACTORY
+
+	TreeNodeStatus doAction(AI& /*entity*/, long /*deltaMillis*/) override {
+		//ICharacter& chr = entity.getCharacter();
+		return FINISHED;
+	}
+};
+
+NODE_FACTORY_IMPL(ExampleTask)
+
+}
+}
+```
+
+Note the usage of a few macros that makes your life easier:
+* TASK_CLASS
+* NODE_FACTORY
+* NODE_FACTORY_IMPL
+
+Now you only have to do:
+
+```C++
+ai::AIRegistry registry;
+registry.registerNodeFactory("ExampleTask", ai::example::ExampleTask::FACTORY);
+
+ai::LUATreeLoader loader(registry);
+loader.init(allMyLuaBehaviourTreesInThisString);
+const ai::TreeNodePtr& root = loader.load("BehaviourNameEgDefensiveBehaviour");
+```
+The root node created by the load method should be given to you ICharacter implementation which holds an instance of the AI class. Each entity in your world will have one of them. Afterwards only call AI::update(dt) in your entity update method and that's it.
+
 ## What about the remote debugging?
 
 The remote debugger can also render your custom map widget which allows you to show the characters in their "natural" environment instead of on a white plane. You can choose which entities should be available for remote debugging. The included Server class handles the serialization of the entities. You can create one instance of a server per game map you have. Once you add an entity to the server, it gets automatically serialized and is broadcasted to all connected clients. If no client is connected, nothing is serialized and thus the remote debugging has almost no performance influence.
