@@ -36,10 +36,10 @@ SimpleAI is a small and (hopefully) easy to use C++ library for behaviour tree b
 
 ## Running it:
 
-SimpleAI comes with a small example that is located in src/example. You can
-run this with:
+SimpleAI comes with a small tool that is located in src/run. You can
+execute your own trees with:
 
-  ./src/example/simpleai-run src/example/behaviours.lua
+  ./src/run/simpleai-run src/run/behaviours.lua
 
 After you ran it, you can connect with the remote debugger and inspect the live
 state of every spawned AI entity.
