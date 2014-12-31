@@ -39,7 +39,7 @@ SimpleAI is a small and (hopefully) easy to use C++ library for behaviour tree b
 SimpleAI comes with a small tool that is located in src/run. You can
 execute your own trees with:
 
-  ./src/run/simpleai-run src/run/behaviours.lua
+  ./src/run/simpleai-run -file src/run/behaviours.lua
 
 After you ran it, you can connect with the remote debugger and inspect the live
 state of every spawned AI entity.
@@ -50,13 +50,13 @@ state of every spawned AI entity.
 * Implement your behaviour tree loader by extending the class ITreeloader.
 * Extend the AIDebugger to deliver your own MapView that renders the map of
   your game.
-* Add your own condition and task factories to the AIRegistry.
+* Add your own condition, filter and task factories to the AIRegistry.
 * Assign attributes to your game characters that should be shown in the
   debuggers live view.
 
 As the name states, it should be easy to use and to integrate into your game. You have the ability to create new customized actions, override existing ones with your own implementations and so on.
 
-To integrate the AI into your game, you need to create an instance of the ai::AI object and attach this to your game entity class. Also your game entity class should implement or include the ai::ICharacter interface. These two are used later on in the actions and conditions of your behaviour tree. You can view the included example for getting an idea on how to do this.
+To integrate the AI into your game, your game entity class should implement or include the ai::ICharacter interface. You only have to call the ICharacter::update method to get the AI and the character updated. You can view the included simpleai-run tool for getting an idea on how to do this.
 
 Once this step is done, you can go on with creating new actions for your game. All you have to do for this is to extend ai::ITask. The entity instance given the doAction method contains the ai::ICharacter that you bound to your game entity.
 
@@ -108,7 +108,7 @@ ai::LUATreeLoader loader(registry);
 loader.init(allMyLuaBehaviourTreesInThisString);
 const ai::TreeNodePtr& root = loader.load("BehaviourNameEgDefensiveBehaviour");
 ```
-The root node created by the load method should be given to you ICharacter implementation which holds an instance of the AI class. Each entity in your world will have one of them. Afterwards only call AI::update(dt) in your entity update method and that's it.
+The root node created by the load method should be given to you ICharacter implementation which holds an instance of the AI class. Each SimpleAI controlled entity in your world will have one of them.
 
 Please also note that you can simplify the needed for (e.g. the AIRegistry::registerNodeFactory call) with further macros and a AIRegistry singleton.
 
