@@ -31,7 +31,7 @@ SimpleAI is a small and (hopefully) easy to use C++ library for behaviour tree b
 ## Compile the remote debugger
 
 * cd src/debugger
-* qmake
+* qmake or cmake CMakeLists.txt
 * make
 
 ## Running it:
