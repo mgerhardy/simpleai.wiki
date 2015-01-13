@@ -13,8 +13,8 @@ SimpleAI is a small and (hopefully) easy to use C++ library for behaviour tree b
 * Movement implementations for steering
 * Network based remote debugging
 * QT5 based remote debugger
-* Zone support (each zone can be debugged separately)
-* Filter support
+* [Zone] support (each zone can be debugged separately)
+* [Filter] support
 
 ![](https://raw.githubusercontent.com/wiki/mgerhardy/simpleai/images/aidebugger.png)
 ## Compile the lib:
@@ -47,25 +47,25 @@ execute your own trees with:
   `./src/run/simpleai-run -file src/run/behaviours.lua`
 
 After you ran it, you can connect with the remote debugger and inspect the live
-state of every spawned AI entity.
+state of every spawned `AI` entity.
 
 ## Using it:
 
-* Make sure your game character extends ICharacter or includes it as component.
-* Implement your behaviour tree loader by extending the class ITreeloader.
-* Extend the AIDebugger to deliver your own MapView that renders the map of
+* Make sure your game character extends `ICharacter` or includes it as component.
+* Implement your behaviour tree loader by extending the class `ITreeloader`.
+* Extend the `AIDebugger` to deliver your own `MapView` that renders the map of
   your game.
-* Add your own condition, filter and task factories to the AIRegistry.
+* Add your own condition, filter and task factories to the `AIRegistry`.
 * Assign attributes to your game characters that should be shown in the
   debuggers live view.
 
 As the name states, it should be easy to use and to integrate into your game. You have the ability to create new customized actions, override existing ones with your own implementations and so on.
 
-To integrate the AI into your game, your game entity class should implement or include the ai::ICharacter interface. You only have to call the ICharacter::update method to get the AI and the character updated. You can view the included simpleai-run tool for getting an idea on how to do this.
+To integrate the AI into your game, your game entity class should implement or include the `ai::ICharacter` interface. You only have to call the `ICharacter::update` method to get the AI and the character updated. You can view the included `simpleai-run` tool for getting an idea on how to do this.
 
-Once this step is done, you can go on with creating new actions for your game. All you have to do for this is to extend ai::ITask. The entity instance given the doAction method contains the ai::ICharacter that you bound to your game entity.
+Once this step is done, you can go on with creating new actions for your game. All you have to do for this is to extend `ai::ITask`. The entity instance given the `doAction` method contains the `ai::ICharacter` that you bound to your game entity.
 
-After implementing these actions, all you have to do in order to use them with e.g. the existing LUATreeLoader is to add them to the registry. Just call registerNodeFactory on your ai::AIRegistry instance and you are ready to write LUA scripts with it. Again, as a reference, just check out the example code.
+After implementing these actions, all you have to do in order to use them with e.g. the existing `LUATreeLoader` is to add them to the registry. Just call `registerNodeFactory` on your `ai::AIRegistry` instance and you are ready to write LUA scripts with it. Again, as a reference, just check out the example code.
 
 See this as an example:
 
