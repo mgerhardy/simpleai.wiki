@@ -20,26 +20,31 @@ SimpleAI is a small and (hopefully) easy to use C++ library for behaviour tree b
 ## Compile the lib:
 
 ### autotools based compilation
-* ./autogen.sh
-* ./configure
-* make
-* make install
+* `./autogen.sh`
+* `./configure`
+* `make`
+* `make install`
 
 ### cmake based compilation
-* cmake CMakeLists.txt
+* `cmake CMakeLists.txt`
 
 ## Compile the remote debugger
 
-* cd src/debugger
-* qmake or cmake CMakeLists.txt
-* make
+* `cd src/debugger`
+* `qmake`
+* `make`
+
+### cmake based compilation
+* `cd src/debugger`
+* `cmake CMakeLists.txt`
+* `make`
 
 ## Running it:
 
 SimpleAI comes with a small tool that is located in src/run. You can
 execute your own trees with:
 
-  ./src/run/simpleai-run -file src/run/behaviours.lua
+  `./src/run/simpleai-run -file src/run/behaviours.lua`
 
 After you ran it, you can connect with the remote debugger and inspect the live
 state of every spawned AI entity.
