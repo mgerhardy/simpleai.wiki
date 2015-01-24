@@ -135,13 +135,12 @@ As a default set of conditions, nodes and filters that SimpleAI already comes wi
     * PrioritySelector
     * Sequence
     * Print
-    * Wander
-    * FollowGroup
-    * FleeGroup
+    * Steer
     * Idle
 * Filter
     * SelectEmpty - clears the selection
     * SelectHighestAggro - put the highest aggro CharacterId into the selection
+    * SelectGroupMembers - select all the group members of a specified group
 
 ## What about the remote debugging?
 
