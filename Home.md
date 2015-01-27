@@ -134,6 +134,8 @@ As a default set of conditions, nodes and filters that SimpleAI already comes wi
     * Invert
     * Parallel
     * PrioritySelector
+    * ProbabilitySelector
+    * RandomSelector
     * Sequence
     * Print
     * Steer
