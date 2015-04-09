@@ -165,3 +165,4 @@ Features so far:
 * Pause execution of a zone
 * Single step in a zone (after it was paused)
 * Reset states of the AI in a zone
+* Live editing of the behaviour tree (update, add, remove)
