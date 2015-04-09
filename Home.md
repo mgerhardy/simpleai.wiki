@@ -12,7 +12,7 @@ SimpleAI is a small and (hopefully) easy to use C++ library for behaviour tree b
 * Several standard selectors and conditions
 * Group management
 * Movement implementations for steering
-* Network based remote debugging
+* Network based remote debugging with live editing of the behaviour tree
 * QT5 based remote debugger
 * [[Zone]] support (each zone can be debugged separately)
 * [[Filter]] support
