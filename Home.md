@@ -166,3 +166,6 @@ Features so far:
 * Single step in a zone (after it was paused)
 * Reset states of the AI in a zone
 * Live editing of the behaviour tree (update, add, remove)
+
+Small example usecase:
+* https://github.com/mgerhardy/engine/tree/master/src/modules/backend/entity/ai
