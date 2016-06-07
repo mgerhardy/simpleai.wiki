@@ -114,9 +114,7 @@ ai::LUATreeLoader loader(registry);
 loader.init(allMyLuaBehaviourTreesInThisString);
 const ai::TreeNodePtr& root = loader.load("BehaviourNameEgDefensiveBehaviour");
 ```
-The root node created by the load method should be given to you `ICharacter` implementation which holds an instance of the `AI` class. Each SimpleAI controlled entity in your world will have one of them.
-
-Please also note that you can simplify the needed for (e.g. the `AIRegistry::registerNodeFactory` call) with further macros and a `AIRegistry` singleton.
+The root node created by the load method should be given to your `ICharacter` implementation which holds an instance of the `AI` class. Each SimpleAI controlled entity in your world will have one of them.
 
 As a default set of conditions, nodes and filters that SimpleAI already comes with:
 * Conditions
@@ -167,5 +165,5 @@ Features so far:
 * Reset states of the AI in a zone
 * Live editing of the behaviour tree (update, add, remove)
 
-Small example usecase:
+Small example use case:
 * https://github.com/mgerhardy/engine/tree/master/src/modules/backend/entity/ai
