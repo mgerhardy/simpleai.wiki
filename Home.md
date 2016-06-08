@@ -5,16 +5,17 @@ SimpleAI is a small and (hopefully) easy to use C++ library for behaviour tree b
 ## Features:
 
 * Header only c++11
+* Threadsafe (hopefully, checked with hellgrind, tsan and other tools)
 * LUA and XML script interface to create the trees - but every other data source
   is possible, too. The LUA and XML script interfaces are just implemented as an
   [example](https://github.com/mgerhardy/simpleai/blob/master/src/run/behaviours.lua)
   even though they are of course fully usable to create behaviour trees.
 * Aggro list implementation
-* Several standard selectors and conditions
+* Several standard selectors and conditions (see below)
 * Group management
 * Movement implementations for steering
 * Network based remote debugging with live editing of the behaviour tree
-* QT5 based remote debugger
+* QT5 based remote debugger (can also be used for other AI implementations. E.g. there are java protocol classes)
 * [[Zone]] support (each zone can be debugged separately)
 * [[Filter]] support
 
