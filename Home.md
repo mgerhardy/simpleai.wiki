@@ -30,16 +30,16 @@ SimpleAI is a small and (hopefully) easy to use C++ library for behaviour tree b
 
 ### cmake based compilation
 * `cmake CMakeLists.txt`
+* `make`
 
 ## Compile the remote debugger
 
-* `cd src/debugger`
+* `cd src/debug`
 * `qmake`
 * `make`
 
 ### cmake based compilation
-* `cd src/debugger`
-* `cmake CMakeLists.txt`
+* `cmake CMakeLists.txt -DSIMPLEAI_DEBUGGER=ON`
 * `make`
 
 ## Running it:
@@ -47,7 +47,7 @@ SimpleAI is a small and (hopefully) easy to use C++ library for behaviour tree b
 SimpleAI comes with a small tool that is located in src/run. You can
 execute your own trees with:
 
-  `./src/run/simpleai-run -file src/run/behaviours.lua`
+  `./simpleai-run -file src/run/behaviours.lua`
 
 After you ran it, you can connect with the remote debugger and inspect the live
 state of every spawned `AI` entity.
@@ -84,15 +84,13 @@ namespace example {
 class ExampleTask: public ITask {
 public:
 	TASK_CLASS(ExampleTask)
-	NODE_FACTORY
+	NODE_FACTORY(ExampleTask)
 
 	TreeNodeStatus doAction(AI& /*entity*/, long /*deltaMillis*/) override {
 		//ICharacter& chr = entity.getCharacter();
 		return FINISHED;
 	}
 };
-
-NODE_FACTORY_IMPL(ExampleTask)
 
 }
 }
@@ -101,10 +99,8 @@ NODE_FACTORY_IMPL(ExampleTask)
 Note the usage of a few macros that makes your life easier:
 * TASK_CLASS
 * NODE_FACTORY
-* NODE_FACTORY_IMPL
 * CONDITION_CLASS
 * CONDITION_FACTORY
-* CONDITION_FACTORY_IMPL
 
 Now you only have to do:
 
