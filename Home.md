@@ -170,5 +170,8 @@ Features so far:
 * Reset states of the AI in a zone
 * Live editing of the behaviour tree (update, add, remove)
 
+Examples on how to customize the debugger
+* [some classes](https://github.com/mgerhardy/simpleai/blob/master/contrib/exampledebugger) that provide a custom map view and map item rendering with custom data from attributes.
+
 Small example use case:
 * https://github.com/mgerhardy/engine/tree/master/src/modules/backend/entity/ai
