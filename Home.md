@@ -142,6 +142,11 @@ As a default set of conditions, nodes and filters that SimpleAI already comes wi
     * SelectEmpty - clears the selection
     * SelectHighestAggro - put the highest aggro CharacterId into the selection
     * SelectGroupMembers - select all the group members of a specified group
+    * Last - only put the last entry of a filter to the list
+    * First - only put the first entry of a filter to the list
+    * Random - only preserve n random entries of the sub filters
+    * Union - merges several other filter results
+    * Intersection - intersection between several filter results
 * Steering
     * TargetSeek
     * TargetFlee
